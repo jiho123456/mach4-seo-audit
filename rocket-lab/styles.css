@@ -128,6 +128,12 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.02em;margin:0}
 
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:grab}
 input[type=range]:active{cursor:grabbing}
+input[type=range]:focus{outline:none}
+input[type=range]:focus-visible{outline:2px solid rgba(255,107,53,.55);outline-offset:5px;border-radius:6px}
+.seg button:focus{outline:none}
+.seg button:focus-visible{outline:2px solid rgba(255,107,53,.55);outline-offset:1px}
+.btn:focus{outline:none}
+.btn:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;
   background:linear-gradient(90deg,var(--flame),rgba(255,107,53,.25))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;

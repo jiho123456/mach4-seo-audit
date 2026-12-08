@@ -230,7 +230,10 @@
       ctx.fillStyle = 'rgba(235,242,251,.75)';
       ctx.font = '9.5px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-      ctx.fillText('APOGEE ' + flight.apogee.z.toFixed(1) + ' m', Math.max(64, apoX - 12), apoY - 7);
+      /* 상단 HUD와 겹치면 궤적 아래로 내린다 */
+      var lx = Math.max(64, apoX - 12);
+      var ly = (apoY < 262 && lx > w - 300) ? apoY + 17 : apoY - 7;
+      ctx.fillText('APOGEE ' + flight.apogee.z.toFixed(1) + ' m', lx, ly);
     }
 
     /* 비행 궤적 + 로켓 */
