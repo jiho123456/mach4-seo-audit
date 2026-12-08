@@ -523,7 +523,6 @@
     setStatus('READY', '');
     if (!flight.sf2) $('launch-label').textContent = '발사 시퀀스';
     drawScene(0);
-    if (!flight.sf2) updateHud(0);
   }
 
   function bind() {
