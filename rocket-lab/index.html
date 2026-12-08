@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f18'/%3E%3Cpath d='M16 5c3.6 3 5.2 7.4 4.4 12.4h-8.8C10.8 12.4 12.4 8 16 5z' fill='%23e9eef7'/%3E%3Cpath d='M11.6 17.4h8.8l-1.2 4.2h-6.4z' fill='%23ff6b35'/%3E%3Ccircle cx='16' cy='13' r='1.8' fill='%23050a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -171,7 +171,7 @@
 
       <div class="figs">
         <figure class="fig wide">
-          <img src="assets/cfd_mach_pressure.jpg" alt="SF2 노즐 내부 Mach 수 분포와 정압 분포 CFD 결과" loading="lazy">
+          <a class="fig-img" href="assets/cfd_mach_pressure.jpg" target="_blank" rel="noopener"><img src="assets/cfd_mach_pressure.jpg" alt="SF2 노즐 내부 Mach 수 분포와 정압 분포 CFD 결과" loading="lazy"></a>
           <figcaption>
             <b>SF2 고체모터 노즐 내부 유동</b>
             <span>2D 축대칭 압축성 오일러(HLLC + MUSCL + RK2). 연소실 24.25 bar, 목 Ø8.5 → 출구 Ø18.37 mm. 출구 Mach 2.53, 배기속도 1,275 m/s, 추력 172.6 N, 비추력 130.4 s.</span>
@@ -179,7 +179,7 @@
         </figure>
 
         <figure class="fig">
-          <img src="assets/nozzle.jpg" alt="SF2 S45C 노즐 도면" loading="lazy">
+          <a class="fig-img" href="assets/nozzle.jpg" target="_blank" rel="noopener"><img src="assets/nozzle.jpg" alt="SF2 S45C 노즐 도면" loading="lazy"></a>
           <figcaption>
             <b>S45C 노즐 도면 Rev1</b>
             <span>목 Ø8.5 mm, 출구 Ø18.37 mm, 팽창비 4.67. <em>아직 가공 전입니다.</em></span>
@@ -187,7 +187,7 @@
         </figure>
 
         <figure class="fig">
-          <img src="assets/cad.jpg" alt="A3-4T 2발 클러스터 조립도" loading="lazy">
+          <a class="fig-img" href="assets/cad.jpg" target="_blank" rel="noopener"><img src="assets/cad.jpg" alt="A3-4T 2발 클러스터 조립도" loading="lazy"></a>
           <figcaption>
             <b>A3-4T ×2 클러스터 조립도</b>
             <span>전장 401.4 mm, 최대 외경 36.7 mm, PETG 5종 + BT-55 지관. 모터 마운트는 2발 15.4 mm 간격.</span>
@@ -195,7 +195,7 @@
         </figure>
 
         <figure class="fig">
-          <img src="assets/profile.jpg" alt="A3-4T 클러스터 비행 프로파일 그래프" loading="lazy">
+          <a class="fig-img" href="assets/profile.jpg" target="_blank" rel="noopener"><img src="assets/profile.jpg" alt="A3-4T 클러스터 비행 프로파일 그래프" loading="lazy"></a>
           <figcaption>
             <b>비행 프로파일 (고도·속도·가속도)</b>
             <span>NAR 실측 추력곡선, Estes 공칭 곡선, 실측 지연 3.12 s 세 경우를 같이 계산했습니다.</span>
@@ -204,14 +204,14 @@
       </div>
 
       <div class="tables">
-        <div class="table-card">
+        <div class="table-card wide">
           <h3>표 1 · 설계 검산값 <span>A3-4T ×2, 2026-12-04</span></h3>
-          <table>
-            <thead><tr><th>구성</th><th>이륙 중량</th><th>CG</th><th>안정성</th><th>TWR</th><th>아포지</th></tr></thead>
+          <table class="num">
+            <thead><tr><th>구성</th><th>이륙 중량 <i>g</i></th><th>CG <i>mm</i></th><th>안정성 <i>구경</i></th><th>TWR <i>&nbsp;</i></th><th>아포지 <i>m</i></th></tr></thead>
             <tbody>
-              <tr><td>① AltimeterTwo 탑재</td><td>88.6 g</td><td>244.4 mm</td><td>1.51</td><td>5.05</td><td>90.1 m</td></tr>
-              <tr><td>② 경량 + 10 g 밸러스트</td><td>88.1 g</td><td>244.8 mm</td><td>1.49</td><td>5.08</td><td>90.9 m</td></tr>
-              <tr><td>③ 무페이로드</td><td>78.1 g</td><td>263.4 mm</td><td class="bad">0.94</td><td>5.73</td><td>109.0 m</td></tr>
+              <tr><td>① AltimeterTwo 탑재</td><td>88.6</td><td>244.4</td><td>1.51</td><td>5.05</td><td>90.1</td></tr>
+              <tr><td>② 경량 + 10 g 밸러스트</td><td>88.1</td><td>244.8</td><td>1.49</td><td>5.08</td><td>90.9</td></tr>
+              <tr><td>③ 무페이로드</td><td>78.1</td><td>263.4</td><td class="bad">0.94</td><td>5.73</td><td>109.0</td></tr>
             </tbody>
           </table>
           <p class="tnote">CP 295.1 mm (Barrowman, CNα 9.37). 1.2구경 기준 CG 한계는 254.7 mm — ③은 비행 금지입니다.</p>
@@ -297,7 +297,7 @@
   </div>
 </footer>
 
-<script src="sim.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="sim.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

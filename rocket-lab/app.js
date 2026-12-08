@@ -225,10 +225,12 @@
       ctx.strokeStyle = 'rgba(255,255,255,.22)';
       ctx.beginPath(); ctx.moveTo(apoX - 18, apoY); ctx.lineTo(Math.min(w - 10, apoX + 96), apoY); ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = 'rgba(235,242,251,.62)';
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.beginPath(); ctx.arc(apoX, apoY, 2.2, 0, 6.284); ctx.fill();
+      ctx.fillStyle = 'rgba(235,242,251,.72)';
       ctx.font = '9.5px ui-monospace, Menlo, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('APOGEE ' + flight.apogee.z.toFixed(1) + ' m', Math.min(w - 96, apoX + 22), apoY - 6);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('APOGEE ' + flight.apogee.z.toFixed(1) + ' m', Math.min(w - 108, apoX + 26), apoY - 7);
     }
 
     /* 비행 궤적 + 로켓 */
@@ -265,9 +267,9 @@
         var ex = px + flight.eject.x * sc, ey = gy - flight.eject.z * sc;
         ctx.strokeStyle = 'rgba(67,220,255,.75)'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 6.284); ctx.stroke();
-        ctx.fillStyle = 'rgba(67,220,255,.75)';
+        ctx.fillStyle = 'rgba(67,220,255,.85)';
         ctx.font = '9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'left';
-        ctx.fillText('EJECT ' + flight.eject.t.toFixed(2) + ' s', ex + 9, ey + 3);
+        ctx.fillText('EJECT ' + flight.eject.t.toFixed(2) + ' s', ex + 9, ey + 15);
       }
 
       /* 로켓 */
