@@ -204,10 +204,14 @@
         chuteOpen = true;
       }
       if (chuteOpen) {
-        // 낙하산 항력 (수직 성분만 크게) — 시각화·착지 시각 계산용
+        // 낙하산 항력 — 속도 벡터 반대 방향 (Ø300 mm, Cd 0.95)
         var A_ch = Math.PI * Math.pow(0.30 / 2, 2);
-        var fd = 0.5 * a.rho * vz * Math.abs(vz) * 0.95 * A_ch;
-        vz += (-fd / m) * dt * (vz < 0 ? 1 : 0);
+        var vm2 = Math.hypot(vx, vz);
+        if (vm2 > 1e-6) {
+          var fdC = 0.5 * a.rho * vm2 * vm2 * 0.95 * A_ch;
+          vx -= (fdC * vx / vm2) / m * dt;
+          vz -= (fdC * vz / vm2) / m * dt;
+        }
       }
 
       if (vmag > maxV) maxV = vmag;

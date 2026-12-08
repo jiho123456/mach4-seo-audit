@@ -130,7 +130,13 @@
 
   function computeView(w, h) {
     var apoZ = flight.sf2 ? 100 : Math.max(flight.apogee.z, 5);
-    var range = flight.sf2 ? 0 : Math.max(flight.apogee.x, 0);
+    var range = 0;
+    if (!flight.sf2) {
+      for (var i = 0; i < flight.trace.length; i++) {
+        if (flight.trace[i].x > range) range = flight.trace[i].x;
+      }
+      if (flight.apogee.x > range) range = flight.apogee.x;
+    }
     var groundY = h - 34;
     var availW = Math.max(w - 100, 40);
     var availH = Math.max(groundY - 34, 40);
