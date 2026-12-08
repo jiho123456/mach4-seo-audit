@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MACH/4 ROCKET LAB — 초6 로켓팀의 비행 해석 콘솔</title>
+<meta name="description" content="초등학생 5인 로켓팀 MACH/4가 직접 짠 비행 해석. 발사각·밸러스트·모터를 바꿔 고체로켓을 직접 쏴 보고, 실제 CFD·도면·비행 데이터를 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="초6이 만든 로켓을, 지금 쏴 보세요 — MACH/4 ROCKET LAB">
+<meta property="og:description" content="발사각·밸러스트·모터를 바꾸면 아포지와 안정성이 즉시 다시 계산됩니다. 실제 고체모터 CFD·노즐 도면·비행 해석 데이터 공개.">
+<meta property="og:image" content="https://jiho123456.github.io/mach4-seo-audit/rocket-lab/assets/og.jpg">
+<meta property="og:url" content="https://jiho123456.github.io/mach4-seo-audit/rocket-lab/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f18'/%3E%3Cpath d='M16 5c3.6 3 5.2 7.4 4.4 12.4h-8.8C10.8 12.4 12.4 8 16 5z' fill='%23e9eef7'/%3E%3Cpath d='M11.6 17.4h8.8l-1.2 4.2h-6.4z' fill='%23ff6b35'/%3E%3Ccircle cx='16' cy='13' r='1.8' fill='%23050a12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2c3 2.6 4.3 6.3 3.6 10.6H8.4C7.7 8.3 9 4.6 12 2z" fill="currentColor"/><path d="M8.4 13.4h7.2l-1 3.6H9.4z" fill="#ff6b35"/><circle cx="12" cy="8.6" r="1.4" fill="#05070b"/></svg>
+      </span>
+      <span class="brand-txt">MACH/4<em>ROCKET&nbsp;LAB</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#sim">시뮬레이터</a>
+      <a href="#data">해석 근거</a>
+      <a href="#story">만든 사람</a>
+    </nav>
+    <a class="booth-link" href="https://seonbom.com/b/why-doesn-t-my-website-show-up-b7lbm" target="_blank" rel="noopener">
+      선봄 AI 박람회 <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO + CONSOLE ============ -->
+  <section class="hero" id="sim">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span>FLIGHT DYNAMICS CONSOLE · A3-4T ×2 · 2026-12-04 해석본</p>
+        <h1>초6이 만든 로켓을,<br><em>지금 쏴 보세요.</em></h1>
+        <p class="lede">발사각·밸러스트·모터를 바꾸면 아포지와 안정성이 <strong>즉시 다시 계산</strong>됩니다. 숫자는 전부 팀이 직접 짠 비행 해석에서 나옵니다 — 예쁘게 그린 그래프가 아닙니다.</p>
+
+        <ul class="chips" aria-label="설계 검산값">
+          <li><b>90.1<small>m</small></b><span>아포지</span></li>
+          <li><b>1.51<small>구경</small></b><span>정적 안정성</span></li>
+          <li><b>5.05<small>TWR</small></b><span>이륙 추력비</span></li>
+        </ul>
+
+        <p class="fineprint">공기저항 · 추진제 질량 감소 · 레일 이탈을 포함한 2-DOF 해석. 슬라이더를 움직이면 0.05초 안에 다시 계산됩니다.</p>
+      </div>
+
+      <div class="console" id="console">
+        <div class="console-bar">
+          <span class="cb-left">A3-4T ×2 &middot; BT-55 / PETG</span>
+          <span class="cb-right"><i class="led" id="led"></i><span id="status">READY</span></span>
+        </div>
+
+        <div class="viewport">
+          <canvas id="sky" aria-label="로켓 비행 궤적 시각화"></canvas>
+
+          <div class="hud" aria-live="polite">
+            <div class="hud-cell"><span>ALT</span><b id="hud-alt">0.0</b><i>m</i></div>
+            <div class="hud-cell"><span>VEL</span><b id="hud-vel">0.0</b><i>m/s</i></div>
+            <div class="hud-cell"><span>MACH</span><b id="hud-mach">0.000</b><i>&nbsp;</i></div>
+            <div class="hud-cell"><span>ACC</span><b id="hud-acc">0.0</b><i>g</i></div>
+          </div>
+
+          <div class="countdown" id="countdown" aria-hidden="true"></div>
+          <div class="scale-note" id="scale-note">1칸 = 20 m</div>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl">
+            <label for="angle">발사각 <output id="angle-out">90°</output></label>
+            <input type="range" id="angle" min="70" max="90" step="1" value="90">
+            <div class="scale"><span>70°</span><span>80°</span><span>90° 수직</span></div>
+          </div>
+
+          <div class="ctrl">
+            <label for="ballast">노즈 밸러스트 <output id="ballast-out">0 g</output></label>
+            <input type="range" id="ballast" min="0" max="15" step="1" value="0">
+            <div class="scale"><span>0 g</span><span>7 g</span><span>15 g</span></div>
+          </div>
+
+          <div class="ctrl">
+            <label>모터</label>
+            <div class="seg" role="radiogroup" aria-label="모터 구성">
+              <button type="button" role="radio" aria-checked="true" data-motors="2" class="on">2발 (기준)</button>
+              <button type="button" role="radio" aria-checked="false" data-motors="1">1발 불발</button>
+              <button type="button" role="radio" aria-checked="false" data-motors="sf2">SF2 이식</button>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <label>레일 길이</label>
+            <div class="seg small" role="radiogroup" aria-label="레일 길이">
+              <button type="button" role="radio" aria-checked="true" data-rail="1.0" class="on">1.0 m</button>
+              <button type="button" role="radio" aria-checked="false" data-rail="1.2">1.2 m</button>
+              <button type="button" role="radio" aria-checked="false" data-rail="1.5">1.5 m</button>
+            </div>
+          </div>
+
+          <label class="toggle">
+            <input type="checkbox" id="payload" checked>
+            <span>AltimeterTwo 탑재 (10.5 g)</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="launch" class="btn primary">
+            <span class="btn-ico" aria-hidden="true">▶</span><span id="launch-label">발사 시퀀스</span>
+          </button>
+          <button type="button" id="reset" class="btn ghost">기준 설계값</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLIGHT REPORT ============ -->
+  <section class="report" id="report">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="pulse"></span>FLIGHT REPORT</p>
+        <h2>지금 설정으로 계산한 값</h2>
+        <p class="sec-sub">슬라이더를 움직이면 이 리포트가 실시간으로 바뀝니다. 발사를 누르면 같은 데이터로 궤적이 그려집니다.</p>
+      </div>
+
+      <div class="metrics" id="metrics">
+        <div class="metric"><span>아포지</span><b id="m-apo">90.1</b><i>m</i></div>
+        <div class="metric"><span>비행 시간</span><b id="m-time">25.2</b><i>s</i></div>
+        <div class="metric"><span>레일 이탈</span><b id="m-rail">13.12</b><i>m/s</i></div>
+        <div class="metric"><span>최대 속도</span><b id="m-vmax">40.4</b><i>m/s</i></div>
+        <div class="metric"><span>최대 가속</span><b id="m-gmax">12.5</b><i>g</i></div>
+        <div class="metric"><span>최대 Mach</span><b id="m-mach">0.119</b><i>&nbsp;</i></div>
+        <div class="metric" id="m-stab-cell"><span>정적 안정성</span><b id="m-stab">1.51</b><i>구경</i></div>
+        <div class="metric"><span>이륙 TWR</span><b id="m-twr">5.05</b><i>&nbsp;</i></div>
+      </div>
+
+      <div class="report-row">
+        <div class="verdict" id="verdict">
+          <div class="verdict-top">
+            <span class="v-badge" id="v-badge">PASS</span>
+            <h3 id="v-title">비행 가능 (설계 검산 기준)</h3>
+          </div>
+          <ul id="v-notes"></ul>
+          <p class="v-mass" id="v-mass"></p>
+        </div>
+
+        <figure class="chart-card">
+          <figcaption>고도 · 속도 곡선 <span>비행 1회 기준 · 5 ms 간격</span></figcaption>
+          <canvas id="chart" aria-label="고도와 속도 그래프"></canvas>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATA ============ -->
+  <section class="data" id="data">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="pulse"></span>EVIDENCE</p>
+        <h2>이 숫자들은 어디서 왔나</h2>
+        <p class="sec-sub">시뮬레이터가 쓰는 추력곡선은 상용 모터의 공인 시험 데이터이고, 나머지 형상·질량은 우리가 CAD로 설계한 값입니다. 아래는 2026년 11~12월에 실제로 돌린 해석 결과입니다.</p>
+      </div>
+
+      <div class="figs">
+        <figure class="fig wide">
+          <img src="assets/cfd_mach_pressure.jpg" alt="SF2 노즐 내부 Mach 수 분포와 정압 분포 CFD 결과" loading="lazy">
+          <figcaption>
+            <b>SF2 고체모터 노즐 내부 유동</b>
+            <span>2D 축대칭 압축성 오일러(HLLC + MUSCL + RK2). 연소실 24.25 bar, 목 Ø8.5 → 출구 Ø18.37 mm. 출구 Mach 2.53, 배기속도 1,275 m/s, 추력 172.6 N, 비추력 130.4 s.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig">
+          <img src="assets/nozzle.jpg" alt="SF2 S45C 노즐 도면" loading="lazy">
+          <figcaption>
+            <b>S45C 노즐 도면 Rev1</b>
+            <span>목 Ø8.5 mm, 출구 Ø18.37 mm, 팽창비 4.67. <em>아직 가공 전입니다.</em></span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig">
+          <img src="assets/cad.jpg" alt="A3-4T 2발 클러스터 조립도" loading="lazy">
+          <figcaption>
+            <b>A3-4T ×2 클러스터 조립도</b>
+            <span>전장 401.4 mm, 최대 외경 36.7 mm, PETG 5종 + BT-55 지관. 모터 마운트는 2발 15.4 mm 간격.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig">
+          <img src="assets/profile.jpg" alt="A3-4T 클러스터 비행 프로파일 그래프" loading="lazy">
+          <figcaption>
+            <b>비행 프로파일 (고도·속도·가속도)</b>
+            <span>NAR 실측 추력곡선, Estes 공칭 곡선, 실측 지연 3.12 s 세 경우를 같이 계산했습니다.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="tables">
+        <div class="table-card">
+          <h3>표 1 · 설계 검산값 <span>A3-4T ×2, 2026-12-04</span></h3>
+          <table>
+            <thead><tr><th>구성</th><th>이륙 중량</th><th>CG</th><th>안정성</th><th>TWR</th><th>아포지</th></tr></thead>
+            <tbody>
+              <tr><td>① AltimeterTwo 탑재</td><td>88.6 g</td><td>244.4 mm</td><td>1.51</td><td>5.05</td><td>90.1 m</td></tr>
+              <tr><td>② 경량 + 10 g 밸러스트</td><td>88.1 g</td><td>244.8 mm</td><td>1.49</td><td>5.08</td><td>90.9 m</td></tr>
+              <tr><td>③ 무페이로드</td><td>78.1 g</td><td>263.4 mm</td><td class="bad">0.94</td><td>5.73</td><td>109.0 m</td></tr>
+            </tbody>
+          </table>
+          <p class="tnote">CP 295.1 mm (Barrowman, CNα 9.37). 1.2구경 기준 CG 한계는 254.7 mm — ③은 비행 금지입니다.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>표 2 · SF2 고체모터 <span>KNSB 65/35 · 262.7 g</span></h3>
+          <table>
+            <tbody>
+              <tr><td>연소실</td><td>Al 6061-T6, 외경 Ø47 / 내경 Ø41 / 길이 160 mm</td></tr>
+              <tr><td>추진제</td><td>KNSB 65/35, 262.7 g BATES 그레인</td></tr>
+              <tr><td>연소실 압력</td><td>평균 24.25 bar · 최대 26.6 bar</td></tr>
+              <tr><td>CFD (2D 축대칭)</td><td>추력 172.6 N · Isp 130.4 s · 출구 Mach 2.53</td></tr>
+              <tr><td>1D 이론 (등엔트로피)</td><td>추력 201.2 N · Isp 135.4 s · 총임펄스 348.9 N·s</td></tr>
+            </tbody>
+          </table>
+          <p class="tnote">CFD가 1D 이론보다 14% 낮은 이유는 45° 수렴부의 계단형 벽 때문입니다. 정적연소 시험은 아직 하지 않았습니다.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>표 3 · 사출과 회수 <span>낙하산 Ø300 mm</span></h3>
+          <table>
+            <tbody>
+              <tr><td>4초 지연 사출</td><td>5.01 s · 고도 89.2 m · −4.1 m/s</td></tr>
+              <tr><td>아포지와의 간격</td><td>0.42 s <span class="bad">(아포지를 지난 뒤 사출)</span></td></tr>
+              <tr><td>낙하산 하강 속도</td><td>4.60 m/s</td></tr>
+              <tr><td>낙하산 미전개</td><td class="bad">58.4 m/s — 치명적</td></tr>
+              <tr><td>1발만 점화</td><td class="bad">TWR 2.53 · 아포지 21 m · 4.7 s에 지면 사출</td></tr>
+            </tbody>
+          </table>
+          <p class="tnote">그래서 12 V 병렬 점화와 점화기 개별 도통 측정(0.6~1.5 Ω)을 발사 전 필수 절차로 정했습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span>WHY</p>
+        <h2>숫자를 먼저 계산하는 팀이 되려고</h2>
+        <p>2026년 4월 9일, 4발 중 2발만 점화했습니다. 4월 25일에는 4발이 모두 점화됐지만 기체를 회수하지 못했습니다. 그날 배운 건 “불꽃이 예쁘다”가 아니라 “쏘기 전에 계산해야 한다”였습니다.</p>
+        <p>그래서 파이썬으로 비행 해석을 직접 짰습니다. 공기저항, 추진제가 타면서 가벼워지는 것, 1 m 레일을 벗어나는 순간까지. 예측은 90.1 m. 이 페이지의 시뮬레이터는 그 코드를 브라우저로 그대로 옮긴 것입니다 — 그래서 슬라이더를 움직이면 우리 설계값이 다시 계산됩니다.</p>
+        <p>지금 하는 일은 SF2 고체모터 노즐 가공 견적(전화 세 곳이 모두 막혔습니다), FC1 비행컴퓨터 발주, 그리고 KNSB 추진제 정적연소 시험 허가 확인입니다.</p>
+        <p class="sig">— MACH/4 · 초등학생 5인 로켓 팀 (서울 · 경기 · 인천 · 충남)</p>
+      </div>
+
+      <aside class="limits">
+        <h3>이 숫자의 한계</h3>
+        <ul>
+          <li><b>Barrowman</b>은 아음속·작은 받음각 전제의 선형 방법입니다. 이 기체는 최대 Mach 0.12라 범위 안이지만, 초음속에서는 쓰면 안 됩니다.</li>
+          <li>발사각 계산은 <b>받음각 0</b>을 가정합니다. 추력 편심(7.7 mm), 핀 정렬 오차, 바람, 난류는 들어 있지 않습니다.</li>
+          <li>낙하산은 <b>정상 전개</b>를 가정합니다. 전개되지 않으면 58.4 m/s로 떨어집니다.</li>
+          <li>이 페이지는 <b>비행 승인서가 아닙니다.</b> 실물 CG는 발사 전에 손가락 균형으로 다시 잽니다.</li>
+          <li>직접 만든 추진제의 <b>정적연소 시험</b>은 공인 기관 허가 없이 하지 않습니다.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="wrap cta-in">
+      <div>
+        <h2>이 부스가 재밌었다면</h2>
+        <p>선봄 AI 박람회에서 한 표 눌러 주세요. 매주 월요일 투표가 새로 시작됩니다.</p>
+      </div>
+      <a class="btn primary big" href="https://seonbom.com/b/why-doesn-t-my-website-show-up-b7lbm" target="_blank" rel="noopener">선봄에서 투표하기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>MACH/4 · 초등학생 5인 로켓 팀</span>
+    <span class="dot-sep">·</span>
+    <a href="https://github.com/jiho123456/mach4-seo-audit/tree/main/rocket-lab" target="_blank" rel="noopener">해석 코드 (GitHub)</a>
+    <span class="dot-sep">·</span>
+    <a href="https://seonbom.com/b/why-doesn-t-my-website-show-up-b7lbm" target="_blank" rel="noopener">선봄 부스</a>
+    <span class="copy">© 2026 MACH/4 · 만든 사람 양론머스크</span>
+  </div>
+</footer>
+
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
