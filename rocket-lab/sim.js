@@ -112,6 +112,7 @@
 
   function thrustAt(t, nmotors) {
     if (t < 0 || t > T_BURN) return 0;
+    if (t <= A3T[0][0]) return A3T[0][1] * nmotors;
     // 선형 보간
     for (var i = 1; i < A3T.length; i++) {
       if (t <= A3T[i][0]) {
@@ -178,12 +179,14 @@
         accG = accelNow;
         if (accelNow > maxA) maxA = accelNow;
       } else {
-        var axAcc = (T * 0 + dx) / m;
-        var azAcc = (T - m * g + dz) / m;
-        // 추력은 기체 축 방향 = 속도 방향으로 본다 (받음각 0 가정)
-        if (T > 0 && vmag > 1e-6) {
-          axAcc += T * vx / vmag / m;
-          azAcc += T * vz / vmag / m;
+        var axAcc, azAcc;
+        if (vmag > 1e-6) {
+          // 추력은 기체 축 방향 = 속도 방향 (받음각 0 가정)
+          axAcc = (T * vx / vmag + dx) / m;
+          azAcc = (T * vz / vmag + dz) / m - g;
+        } else {
+          axAcc = (T * axX + dx) / m;
+          azAcc = (T * axZ + dz) / m - g;
         }
         vx += axAcc * dt;
         vz += azAcc * dt;
