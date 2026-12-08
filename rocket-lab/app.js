@@ -124,13 +124,13 @@
   function computeView(w, h) {
     var apoZ = flight.sf2 ? 100 : Math.max(flight.apogee.z, 5);
     var range = flight.sf2 ? 0 : Math.max(flight.apogee.x, 0);
-    var padX = 58;
     var groundY = h - 34;
-    var availW = Math.max(w - padX - 46, 40);
+    var availW = Math.max(w - 100, 40);
     var availH = Math.max(groundY - 34, 40);
     var sx = availW / Math.max(range * 1.12, range + 6);
     var sy = availH / (apoZ * 1.14);
     var scale = Math.min(sx, sy);
+    var padX = Math.max(46, (w - range * scale) / 2 - 10);
     view = { scale: scale, padX: padX, groundY: groundY, w: w, h: h, apoZ: apoZ };
     return view;
   }
@@ -176,9 +176,9 @@
       var y = gy - zm * sc;
       ctx.strokeStyle = 'rgba(120,160,210,.10)';
       ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(px - 26, y); ctx.lineTo(w - 8, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w - 8, y); ctx.stroke();
       ctx.fillStyle = 'rgba(140,170,205,.5)';
-      ctx.fillText(zm + ' m', px - 12, y);
+      ctx.fillText(zm + ' m', 34, y);
     }
 
     /* 지면 */
@@ -248,6 +248,14 @@
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
+
+      /* 0.25 s 간격 눈금 */
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      for (var d = 0; d <= idx; d += 50) {
+        ctx.beginPath();
+        ctx.arc(px + tr[d].x * sc, gy - tr[d].z * sc, 1.15, 0, 6.284);
+        ctx.fill();
+      }
 
       var cur = tr[idx];
       var cx = px + cur.x * sc, cy = gy - cur.z * sc;

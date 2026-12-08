@@ -26,7 +26,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--sans);font-size:16px;line-height:1.65;
+  font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;
   -webkit-font-smoothing:antialiased;
   background-image:
     radial-gradient(900px 480px at 80% -10%,rgba(255,107,53,.09),transparent 70%),
@@ -100,7 +100,7 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.02em;margin:0}
 
 .viewport{position:relative;height:clamp(290px,40vh,430px);background:#060a10}
 .viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;top:12px;left:12px;display:grid;grid-template-columns:repeat(4,minmax(56px,auto));
+.hud{position:absolute;top:12px;right:12px;display:grid;grid-template-columns:repeat(4,minmax(56px,auto));
   gap:6px;pointer-events:none}
 .hud-cell{background:rgba(6,10,16,.62);border:1px solid var(--line);border-radius:8px;
   padding:6px 9px;backdrop-filter:blur(4px)}
