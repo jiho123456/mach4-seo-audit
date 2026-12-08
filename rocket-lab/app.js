@@ -34,7 +34,7 @@
         level: 'fail',
         title: '설계 검토 중단 — 기체 강도 초과',
         notes: [
-          'SF2는 추력 172.6 N, 연소실 24.25 bar입니다. 88 g 기체에 걸면 이륙 TWR이 ' + twr.toFixed(0) + ', 최대 ' + (F / (m.massG / 1000) / 9.81).toFixed(0) + ' g가 걸립니다.',
+          'SF2는 추력 172.6 N, 연소실 24.25 bar입니다. ' + m.massG.toFixed(1) + ' g 기체에 걸면 이륙 TWR이 ' + twr.toFixed(0) + ', 최대 ' + (F / (m.massG / 1000) / 9.81).toFixed(0) + ' g가 걸립니다.',
           '동체는 두께 0.55 mm의 종이 지관(BT-55)입니다. 24 bar 연소실 압력과 200 g 관성하중을 견디지 못합니다.',
           '그래서 이 조합은 시뮬레이션하지 않습니다. SF2는 Ø47 알루미늄 연소실을 따로 설계해 붙일 모터입니다.'
         ]
@@ -46,6 +46,10 @@
   /* 리포트                                                              */
   /* ------------------------------------------------------------------ */
   var fmt = function (v, d) { return (v == null || !isFinite(v)) ? '—' : v.toFixed(d == null ? 1 : d); };
+  function setUnit(id, txt) {
+    var b = document.getElementById(id);
+    if (b && b.nextElementSibling) b.nextElementSibling.innerHTML = txt;
+  }
 
   function renderReport() {
     var f = flight, v = f.verdict;
@@ -59,7 +63,10 @@
       $('m-mach').textContent = '—';
       $('m-stab').textContent = f.mass.margin.toFixed(2);
       $('m-twr').textContent = fmt(f.twr, 0);
+      ['m-apo', 'm-time', 'm-rail', 'm-vmax', 'm-mach'].forEach(function (id) { setUnit(id, '&nbsp;'); });
     } else {
+      setUnit('m-apo', 'm'); setUnit('m-time', 's'); setUnit('m-rail', 'm/s');
+      setUnit('m-vmax', 'm/s'); setUnit('m-mach', '&nbsp;');
       $('m-apo').textContent = fmt(f.apogee.z, 1);
       $('m-time').textContent = fmt(f.landing, 1);
       $('m-rail').textContent = fmt(f.railExitV, 2);
