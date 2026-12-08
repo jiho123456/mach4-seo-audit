@@ -227,10 +227,10 @@
       ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.9)';
       ctx.beginPath(); ctx.arc(apoX, apoY, 2.2, 0, 6.284); ctx.fill();
-      ctx.fillStyle = 'rgba(235,242,251,.72)';
+      ctx.fillStyle = 'rgba(235,242,251,.75)';
       ctx.font = '9.5px ui-monospace, Menlo, monospace';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillText('APOGEE ' + flight.apogee.z.toFixed(1) + ' m', Math.min(w - 108, apoX + 26), apoY - 7);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('APOGEE ' + flight.apogee.z.toFixed(1) + ' m', Math.max(64, apoX - 12), apoY - 7);
     }
 
     /* 비행 궤적 + 로켓 */
