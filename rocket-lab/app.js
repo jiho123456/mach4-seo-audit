@@ -237,19 +237,34 @@
     if (tr) {
       var idx = Math.min(tr.length - 1, Math.max(0, Math.round(progress * (tr.length - 1))));
       ctx.lineCap = 'round';
+      /* 사출 시점까지는 상승(주황), 그 뒤는 낙하(청록) */
+      var idxE = tr.length - 1;
+      if (flight.eject) {
+        for (var e2 = 0; e2 < tr.length; e2++) { if (tr[e2].t >= flight.eject.t) { idxE = e2; break; } }
+      }
+      var ascTo = Math.min(idx, idxE);
       var grad = ctx.createLinearGradient(px, gy, px, gy - V.apoZ * sc);
       grad.addColorStop(0, 'rgba(255,107,53,.95)');
-      grad.addColorStop(0.6, 'rgba(255,176,58,.85)');
-      grad.addColorStop(1, 'rgba(255,255,255,.7)');
+      grad.addColorStop(0.6, 'rgba(255,176,58,.9)');
+      grad.addColorStop(1, 'rgba(255,240,220,.85)');
       ctx.strokeStyle = grad; ctx.lineWidth = 2.2;
-      ctx.shadowColor = 'rgba(255,120,50,.65)'; ctx.shadowBlur = 9;
+      ctx.shadowColor = 'rgba(255,120,50,.6)'; ctx.shadowBlur = 9;
       ctx.beginPath();
-      for (var q = 0; q <= idx; q++) {
+      for (var q = 0; q <= ascTo; q++) {
         var X2 = px + tr[q].x * sc, Y2 = gy - tr[q].z * sc;
         q ? ctx.lineTo(X2, Y2) : ctx.moveTo(X2, Y2);
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
+      if (idx > ascTo) {
+        ctx.strokeStyle = 'rgba(67,220,255,.62)'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (var r2 = ascTo; r2 <= idx; r2++) {
+          var X3 = px + tr[r2].x * sc, Y3 = gy - tr[r2].z * sc;
+          r2 === ascTo ? ctx.moveTo(X3, Y3) : ctx.lineTo(X3, Y3);
+        }
+        ctx.stroke();
+      }
 
       /* 0.25 s 간격 눈금 */
       ctx.fillStyle = 'rgba(255,255,255,.5)';
