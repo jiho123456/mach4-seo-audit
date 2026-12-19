@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MACH/4 ROCKET LAB — 초6 로켓팀의 비행 해석 콘솔</title>
-<meta name="description" content="초등학생 5인 로켓팀 MACH/4가 직접 짠 비행 해석. 발사각·밸러스트·모터를 바꿔 고체로켓을 직접 쏴 보고, 실제 CFD·도면·비행 데이터를 확인하세요.">
+<meta name="description" content="초등학생 4인 로켓팀 MACH/4가 직접 짠 비행 해석. 발사각·밸러스트·모터를 바꿔 고체로켓을 직접 쏴 보고, 실제 CFD·도면·비행 데이터를 확인하세요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="초6이 만든 로켓을, 지금 쏴 보세요 — MACH/4 ROCKET LAB">
+<meta property="og:title" content="초6이 만든 로켓을, 지금 쏴 보세요 - MACH/4 ROCKET LAB">
 <meta property="og:description" content="발사각·밸러스트·모터를 바꾸면 아포지와 안정성이 즉시 다시 계산됩니다. 실제 고체모터 CFD·노즐 도면·비행 해석 데이터 공개.">
 <meta property="og:image" content="https://jiho123456.github.io/mach4-seo-audit/rocket-lab/assets/og.jpg">
 <meta property="og:url" content="https://jiho123456.github.io/mach4-seo-audit/rocket-lab/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f18'/%3E%3Cpath d='M16 5c3.6 3 5.2 7.4 4.4 12.4h-8.8C10.8 12.4 12.4 8 16 5z' fill='%23e9eef7'/%3E%3Cpath d='M11.6 17.4h8.8l-1.2 4.2h-6.4z' fill='%23ff6b35'/%3E%3Ccircle cx='16' cy='13' r='1.8' fill='%23050a12'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -44,12 +44,12 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span>FLIGHT DYNAMICS CONSOLE · A3-4T ×2 · 2026-12-04 해석본</p>
         <h1>초6이 만든 로켓을,<br><em>지금 쏴 보세요.</em></h1>
-        <p class="lede">발사각·밸러스트·모터를 바꾸면 아포지와 안정성이 <strong>즉시 다시 계산</strong>됩니다. 숫자는 전부 팀이 직접 짠 비행 해석에서 나옵니다 — 예쁘게 그린 그래프가 아닙니다.</p>
+        <p class="lede">발사 각도와 무게추를 바꾸면 로켓이 얼마나 높이, 얼마나 안정적으로 날아가는지 바로 계산해 줍니다. 숫자는 전부 <strong>팀이 직접 짠 비행 해석</strong>에서 나옵니다 - 예쁘게 그린 그래프가 아닙니다.</p>
 
         <ul class="chips" aria-label="설계 검산값">
-          <li><b>90.1<small>m</small></b><span>아포지</span></li>
-          <li><b>1.51<small>구경</small></b><span>정적 안정성</span></li>
-          <li><b>5.05<small>TWR</small></b><span>이륙 추력비</span></li>
+          <li><b>90.1<small>m</small></b><span>최고 높이 (아포지)</span></li>
+          <li><b>1.51<small>구경</small></b><span>자세 안정성</span></li>
+          <li><b>5.05<small>TWR</small></b><span>이륙 힘 비율 (TWR)</span></li>
         </ul>
 
         <p class="fineprint">공기저항 · 추진제 질량 감소 · 레일 이탈을 포함한 2-DOF 해석. 슬라이더를 움직이면 0.05초 안에 다시 계산됩니다.</p>
@@ -132,14 +132,14 @@
       </div>
 
       <div class="metrics" id="metrics">
-        <div class="metric"><span>아포지</span><b id="m-apo">90.1</b><i>m</i></div>
+        <div class="metric"><span>최고 높이 (아포지)</span><b id="m-apo">90.1</b><i>m</i></div>
         <div class="metric"><span>비행 시간</span><b id="m-time">25.2</b><i>s</i></div>
         <div class="metric"><span>레일 이탈</span><b id="m-rail">13.12</b><i>m/s</i></div>
         <div class="metric"><span>최대 속도</span><b id="m-vmax">40.4</b><i>m/s</i></div>
         <div class="metric"><span>최대 가속</span><b id="m-gmax">12.5</b><i>g</i></div>
         <div class="metric"><span>최대 Mach</span><b id="m-mach">0.119</b><i>&nbsp;</i></div>
-        <div class="metric" id="m-stab-cell"><span>정적 안정성</span><b id="m-stab">1.51</b><i>구경</i></div>
-        <div class="metric"><span>이륙 TWR</span><b id="m-twr">5.05</b><i>&nbsp;</i></div>
+        <div class="metric" id="m-stab-cell"><span>자세 안정성</span><b id="m-stab">1.51</b><i>구경</i></div>
+        <div class="metric"><span>이륙 힘 비율 (TWR)</span><b id="m-twr">5.05</b><i>&nbsp;</i></div>
       </div>
 
       <div class="report-row">
@@ -148,6 +148,7 @@
             <span class="v-badge" id="v-badge">PASS</span>
             <h3 id="v-title">비행 가능 (설계 검산 기준)</h3>
           </div>
+          <p class="v-plain"><b>쉽게 말하면</b> <span id="v-plain">1.2구경 이상이면 바람을 타도 똑바로 올라가고, 그 아래면 비행이 불안정합니다.</span></p>
           <ul id="v-notes"></ul>
           <p class="v-mass" id="v-mass"></p>
         </div>
@@ -205,9 +206,9 @@
         <aside class="note-card">
           <h4>이 그래프 읽는 법</h4>
           <ul>
-            <li><em>고도(위)</em> — 1 m 레일을 0.22초에 벗어나 4.59초에 90.1 m. 올라가는 데 4.6초, 내려오는 데 20초가 걸립니다.</li>
-            <li><em>속도(중간)</em> — 연소 1초 동안 최대 40.4 m/s까지. 사출 뒤 낙하산에서 4.60 m/s로 떨어집니다.</li>
-            <li><em>가속도(아래)</em> — 최대 12.5 g. 2발이 동시에 붙지 않으면 이 곡선이 통째로 무너집니다 — 1발만 점화되면 아포지가 21 m입니다.</li>
+            <li><em>고도(위)</em> - 1 m 레일을 0.22초에 벗어나 4.59초에 90.1 m. 올라가는 데 4.6초, 내려오는 데 20초가 걸립니다.</li>
+            <li><em>속도(중간)</em> - 연소 1초 동안 최대 40.4 m/s까지. 사출 뒤 낙하산에서 4.60 m/s로 떨어집니다.</li>
+            <li><em>가속도(아래)</em> - 최대 12.5 g. 2발이 동시에 붙지 않으면 이 곡선이 통째로 무너집니다. 1발만 점화되면 아포지가 21 m입니다.</li>
             <li>회청색 점선은 낙하산 사출 시점(5.01초)입니다. 아포지보다 0.42초 늦습니다.</li>
           </ul>
         </aside>
@@ -224,7 +225,7 @@
               <tr><td>③ 무페이로드</td><td>78.1</td><td>263.4</td><td class="bad">0.94</td><td>5.73</td><td>109.0</td></tr>
             </tbody>
           </table>
-          <p class="tnote">CP 295.1 mm (Barrowman, CNα 9.37). 1.2구경 기준 CG 한계는 254.7 mm — ③은 비행 금지입니다.</p>
+          <p class="tnote">CP 295.1 mm (Barrowman, CNα 9.37). 1.2구경 기준 CG 한계는 254.7 mm입니다. ③은 비행 금지입니다.</p>
         </div>
 
         <div class="table-card">
@@ -248,7 +249,7 @@
               <tr><td>4초 지연 사출</td><td>5.01 s · 고도 89.2 m · −4.1 m/s</td></tr>
               <tr><td>아포지와의 간격</td><td>0.42 s <span class="bad">(아포지를 지난 뒤 사출)</span></td></tr>
               <tr><td>낙하산 하강 속도</td><td>4.60 m/s</td></tr>
-              <tr><td>낙하산 미전개</td><td class="bad">58.4 m/s — 치명적</td></tr>
+              <tr><td>낙하산 미전개</td><td class="bad">58.4 m/s - 치명적</td></tr>
               <tr><td>1발만 점화</td><td class="bad">TWR 2.53 · 아포지 21 m · 4.7 s에 지면 사출</td></tr>
             </tbody>
           </table>
@@ -265,9 +266,9 @@
         <p class="eyebrow"><span class="pulse"></span>WHY</p>
         <h2>숫자를 먼저 계산하는 팀이 되려고</h2>
         <p>2026년 4월 9일, 4발 중 2발만 점화했습니다. 4월 25일에는 4발이 모두 점화됐지만 기체를 회수하지 못했습니다. 그날 배운 건 “불꽃이 예쁘다”가 아니라 “쏘기 전에 계산해야 한다”였습니다.</p>
-        <p>그래서 파이썬으로 비행 해석을 직접 짰습니다. 공기저항, 추진제가 타면서 가벼워지는 것, 1 m 레일을 벗어나는 순간까지. 예측은 90.1 m. 이 페이지의 시뮬레이터는 그 코드를 브라우저로 그대로 옮긴 것입니다 — 그래서 슬라이더를 움직이면 우리 설계값이 다시 계산됩니다.</p>
+        <p>그래서 파이썬으로 비행 해석을 직접 짰습니다. 공기저항, 추진제가 타면서 가벼워지는 것, 1 m 레일을 벗어나는 순간까지. 예측은 90.1 m. 이 페이지의 시뮬레이터는 그 코드를 브라우저로 그대로 옮긴 것입니다. 그래서 슬라이더를 움직이면 우리 설계값이 다시 계산됩니다.</p>
         <p>지금 하는 일은 SF2 고체모터 노즐 가공 견적(전화 세 곳이 모두 막혔습니다), FC1 비행컴퓨터 발주, 그리고 KNSB 추진제 정적연소 시험 허가 확인입니다.</p>
-        <p class="sig">— MACH/4 · 초등학생 5인 로켓 팀 (서울 · 경기 · 인천 · 충남)</p>
+        <p class="sig">- MACH/4 · 초등학생 4인 로켓 팀 (서울 · 경기 · 인천 · 충남)</p>
       </div>
 
       <aside class="limits">
@@ -288,7 +289,7 @@
     <div class="wrap cta-in">
       <div>
         <h2>이 부스가 재밌었다면</h2>
-        <p>선봄 AI 박람회에서 한 표 눌러 주세요. 매주 월요일 투표가 새로 시작됩니다.</p>
+        <p>제1회 선봄 AI 박람회 투표는 12월 15일부터 21일까지 진행됩니다. 이 부스가 재밌었다면 한 표 눌러 주세요.</p>
       </div>
       <a class="btn primary big" href="https://seonbom.com/b/why-doesn-t-my-website-show-up-b7lbm" target="_blank" rel="noopener">선봄에서 투표하기 <span aria-hidden="true">↗</span></a>
     </div>
@@ -298,7 +299,7 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span>MACH/4 · 초등학생 5인 로켓 팀</span>
+    <span>MACH/4 · 초등학생 4인 로켓 팀</span>
     <span class="dot-sep">·</span>
     <a href="https://github.com/jiho123456/mach4-seo-audit/tree/main/rocket-lab" target="_blank" rel="noopener">해석 코드 (GitHub)</a>
     <span class="dot-sep">·</span>
@@ -307,7 +308,7 @@
   </div>
 </footer>
 
-<script src="sim.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="sim.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

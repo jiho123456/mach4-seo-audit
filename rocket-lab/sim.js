@@ -267,28 +267,28 @@
   function verdict(cfg, c, f) {
     var notes = [], level = 'ok', title = '비행 가능 (설계 검산 기준)';
     if (cfg.motors === 1) {
-      level = 'fail'; title = '비행 금지 — 1발 불발 시나리오';
+      level = 'fail'; title = '비행 금지 - 1발 불발 시나리오';
       notes.push('추력이 절반이면 TWR ' + c.twr.toFixed(2) + ', 아포지 ' + f.apogee.z.toFixed(1) + ' m 에서 ' + (f.landing ? f.landing.toFixed(1) : '?') + ' s 만에 지면 도달합니다. 4초 지연 사출이 땅에서 터집니다.');
       notes.push('추력선이 CG에서 7.7 mm 벗어나 1,900 °/s로 돌기 때문에 기체는 회수 불가능하게 흩어집니다.');
     } else {
       if (c.margin < 1.0) {
-        level = 'fail'; title = '비행 부적합 — 정적 안정성 부족';
+        level = 'fail'; title = '비행 부적합 - 정적 안정성 부족';
         notes.push('안정성 여유가 ' + c.margin.toFixed(2) + ' 구경입니다. 1.0구경 미만이면 기체가 뒤집힙니다. 노즈 밸러스트를 넣어 CG를 앞으로 옮기세요.');
       } else if (c.margin < 1.2) {
-        level = 'warn'; title = '주의 — 안정성 여유가 부족합니다';
+        level = 'warn'; title = '주의 - 안정성 여유가 부족합니다';
         notes.push('여유 ' + c.margin.toFixed(2) + ' 구경. 팀 기준선 1.2구경에 못 미칩니다. 밸러스트 5 g을 넣으면 ' + ((CP_MM.cp - massModel(cfg.payload, cfg.ballast + 5).cgMm) / BT_OD).toFixed(2) + ' 구경이 됩니다.');
       }
       if (f.railExitV < 12) {
         level = level === 'fail' ? 'fail' : 'warn';
-        if (level === 'ok') title = '주의 — 레일 이탈 속도 부족';
+        if (level === 'ok') title = '주의 - 레일 이탈 속도 부족';
         notes.push('레일 이탈 속도 ' + f.railExitV.toFixed(2) + ' m/s. 12 m/s 아래면 바람에 밀려 발사대에서 바로 꺾입니다.');
       }
       if (cfg.angle < 82) {
-        notes.push('발사각 ' + cfg.angle + '° — 사거리 ' + f.apogee.x.toFixed(1) + ' m, 아포지 ' + f.apogee.z.toFixed(1) + ' m. 회수 반경을 그만큼 넓게 잡아야 합니다.');
+        notes.push('발사각 ' + cfg.angle + '° - 사거리 ' + f.apogee.x.toFixed(1) + ' m, 아포지 ' + f.apogee.z.toFixed(1) + ' m. 회수 반경을 그만큼 넓게 잡아야 합니다.');
       }
       if (f.eject && f.eject.v > 0) {
-        notes.push('지연 ' + cfg.delay + ' s 사출 시점이 아포지보다 ' + (f.apogee.t - f.eject.t).toFixed(2) + ' s 이릅니다 — 사출 때 속도 +' + f.eject.v.toFixed(1) + ' m/s, 지퍼(동체 찢김) 위험이 있습니다.');
-        if (level === 'ok') { level = 'warn'; title = '주의 — 사출이 아포지보다 빠릅니다'; }
+        notes.push('지연 ' + cfg.delay + ' s 사출 시점이 아포지보다 ' + (f.apogee.t - f.eject.t).toFixed(2) + ' s 이릅니다. 사출 때 속도 +' + f.eject.v.toFixed(1) + ' m/s, 지퍼(동체 찢김) 위험이 있습니다.');
+        if (level === 'ok') { level = 'warn'; title = '주의 - 사출이 아포지보다 빠릅니다'; }
       }
     }
     if (level === 'ok') {

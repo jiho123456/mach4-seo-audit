@@ -10,7 +10,8 @@
   var flight = null;      // 현재 설정의 해석 결과
   var view = null;        // 월드→화면 스케일
   var anim = { running: false, t: 0, raf: 0, last: 0, speed: 1, done: true };
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function prefersReduced() { return reducedMQ.matches; }
 
   /* ------------------------------------------------------------------ */
   /* 계산                                                                */
@@ -32,7 +33,7 @@
       twr: twr, maxG: F / (m.massG / 1000) / 9.81,
       verdict: {
         level: 'fail',
-        title: '설계 검토 중단 — 기체 강도 초과',
+        title: '설계 검토 중단 - 기체 강도 초과',
         notes: [
           'SF2는 추력 172.6 N, 연소실 24.25 bar입니다. ' + m.massG.toFixed(1) + ' g 기체에 걸면 이륙 TWR이 ' + twr.toFixed(0) + ', 최대 ' + (F / (m.massG / 1000) / 9.81).toFixed(0) + ' g가 걸립니다.',
           '동체는 두께 0.55 mm의 종이 지관(BT-55)입니다. 24 bar 연소실 압력과 200 g 관성하중을 견디지 못합니다.',
@@ -45,7 +46,7 @@
   /* ------------------------------------------------------------------ */
   /* 리포트                                                              */
   /* ------------------------------------------------------------------ */
-  var fmt = function (v, d) { return (v == null || !isFinite(v)) ? '—' : v.toFixed(d == null ? 1 : d); };
+  var fmt = function (v, d) { return (v == null || !isFinite(v)) ? '-' : v.toFixed(d == null ? 1 : d); };
   function setUnit(id, txt) {
     var b = document.getElementById(id);
     if (b && b.nextElementSibling) b.nextElementSibling.innerHTML = txt;
@@ -55,12 +56,12 @@
     var f = flight, v = f.verdict;
 
     if (f.sf2) {
-      $('m-apo').textContent = '—';
-      $('m-time').textContent = '—';
-      $('m-rail').textContent = '—';
-      $('m-vmax').textContent = '—';
+      $('m-apo').textContent = '-';
+      $('m-time').textContent = '-';
+      $('m-rail').textContent = '-';
+      $('m-vmax').textContent = '-';
       $('m-gmax').textContent = fmt(f.maxG, 0);
-      $('m-mach').textContent = '—';
+      $('m-mach').textContent = '-';
       $('m-stab').textContent = f.mass.margin.toFixed(2);
       $('m-twr').textContent = fmt(f.twr, 0);
       ['m-apo', 'm-time', 'm-rail', 'm-vmax', 'm-mach'].forEach(function (id) { setUnit(id, '&nbsp;'); });
@@ -84,6 +85,21 @@
     box.setAttribute('data-level', v.level);
     $('v-badge').textContent = v.level === 'ok' ? 'PASS' : v.level === 'warn' ? 'CAUTION' : 'NO-GO';
     $('v-title').textContent = v.title;
+    var plain;
+    if (f.sf2) {
+      plain = '이 모터는 종이 동체가 버티지 못할 만큼 강력해서, 쏘기 전에 설계 검토를 멈췄습니다.';
+    } else if (state.motors === 1) {
+      plain = '모터 한 발이 꺼지면 힘이 모자라서 땅에 떨어지기 전에 낙하산이 터집니다. 두 발이 함께 점화돼야 합니다.';
+    } else if (f.mass.margin < 1.0) {
+      plain = '1.2구경 이상이면 바람을 타도 똑바로 올라가고, 그 아래면 비행이 불안정합니다. 지금은 그보다 낮아 뒤집힐 수 있습니다.';
+    } else if (f.mass.margin < 1.2) {
+      plain = '1.2구경 이상이면 바람을 타도 똑바로 올라가고, 그 아래면 비행이 불안정합니다. 지금은 기준에 조금 못 미칩니다.';
+    } else if (v.level === 'ok') {
+      plain = '1.2구경 이상이면 바람을 타도 똑바로 올라가고, 그 아래면 비행이 불안정합니다. 지금 설정은 이 기준을 넘습니다.';
+    } else {
+      plain = '1.2구경 이상이면 바람을 타도 똑바로 올라가고, 그 아래면 비행이 불안정합니다. 지금은 자세 안정성은 기준을 넘지만 다른 주의 항목이 있습니다.';
+    }
+    $('v-plain').textContent = plain;
     $('v-notes').innerHTML = v.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
     $('v-mass').textContent = '이륙 중량 ' + f.mass.massG.toFixed(2) + ' g · CG ' + f.mass.cgMm.toFixed(1) +
       ' mm · CP ' + Sim.consts.CP_MM.toFixed(1) + ' mm (구경 ' + Sim.consts.BT_OD.toFixed(1) + ' mm)';
@@ -183,14 +199,14 @@
     for (var s = 0; s < steps.length; s++) {
       if (V.apoZ * sc / (steps[s] * sc) <= 7) { stepM = steps[s]; break; }
     }
-    ctx.font = '9.5px ui-monospace, Menlo, monospace';
+    ctx.font = '10.5px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (var zm = stepM; zm <= V.apoZ * 1.05; zm += stepM) {
       var y = gy - zm * sc;
       ctx.strokeStyle = 'rgba(120,160,210,.10)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w - 8, y); ctx.stroke();
-      ctx.fillStyle = 'rgba(140,170,205,.5)';
+      ctx.fillStyle = 'rgba(196,214,236,.72)';
       ctx.fillText(zm + ' m', 34, y);
     }
 
@@ -240,8 +256,8 @@
       ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.9)';
       ctx.beginPath(); ctx.arc(apoX, apoY, 2.2, 0, 6.284); ctx.fill();
-      ctx.fillStyle = 'rgba(235,242,251,.75)';
-      ctx.font = '9.5px ui-monospace, Menlo, monospace';
+      ctx.fillStyle = 'rgba(235,242,251,.9)';
+      ctx.font = '10.5px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
       /* 상단 HUD와 겹치면 궤적 아래로 내린다 */
       var lx = Math.max(64, apoX - 12);
@@ -299,7 +315,7 @@
         ctx.strokeStyle = 'rgba(67,220,255,.75)'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 6.284); ctx.stroke();
         ctx.fillStyle = 'rgba(67,220,255,.85)';
-        ctx.font = '9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'left';
+        ctx.font = '10.5px ui-monospace, Menlo, monospace'; ctx.textAlign = 'left';
         ctx.fillText('EJECT ' + flight.eject.t.toFixed(2) + ' s', ex + 9, ey + 15);
       }
 
@@ -323,10 +339,10 @@
       var bx = px * axX, by = gy - 4;
       drawRocket(ctx, px, gy - 14, 0, 0, 0);
       ctx.fillStyle = 'rgba(255,85,102,.9)';
-      ctx.font = '10px ui-monospace, Menlo, monospace';
+      ctx.font = '11px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'left';
       ctx.fillText('STRUCTURE LIMIT EXCEEDED', px + 16, gy - 60);
-      ctx.fillStyle = 'rgba(255,255,255,.45)';
+      ctx.fillStyle = 'rgba(255,255,255,.6)';
       ctx.fillText('172.6 N · 24.25 bar → 0.55 mm 종이 동체', px + 16, gy - 46);
     }
 
@@ -381,18 +397,18 @@
     ctx.clearRect(0, 0, w, h);
 
     if (flight.sf2) {
-      ctx.fillStyle = 'rgba(255,85,102,.8)';
-      ctx.font = '12px ui-monospace, Menlo, monospace';
+      ctx.fillStyle = 'rgba(255,85,102,.85)';
+      ctx.font = '13px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'center';
       ctx.fillText('이 조합은 해석하지 않습니다', w / 2, h / 2 - 6);
-      ctx.fillStyle = 'rgba(160,180,205,.7)';
-      ctx.font = '11px -apple-system, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillStyle = 'rgba(180,198,220,.85)';
+      ctx.font = '12px -apple-system, "Apple SD Gothic Neo", sans-serif';
       ctx.fillText('추력 172.6 N은 이 기체의 구조 한계를 넘습니다', w / 2, h / 2 + 14);
       return;
     }
 
     var tr = flight.trace;
-    var pad = { l: 40, r: 38, t: 12, b: 24 };
+    var pad = { l: 42, r: 42, t: 16, b: 24 };
     var W = w - pad.l - pad.r, H = h - pad.t - pad.b;
     var tMax = Math.max(tr[tr.length - 1].t, flight.landing || 1);
     var zMax = Math.max(flight.apogee.z * 1.08, 5);
@@ -404,7 +420,7 @@
 
     /* 격자 */
     ctx.strokeStyle = 'rgba(140,170,210,.10)'; ctx.lineWidth = 1;
-    ctx.font = '9px ui-monospace, Menlo, monospace';
+    ctx.font = '10.5px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (var i = 0; i <= 4; i++) {
       var y = pad.t + H * i / 4;
@@ -420,14 +436,14 @@
     ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + H); ctx.lineTo(pad.l + W, pad.t + H); ctx.stroke();
 
     /* 축 라벨 */
-    ctx.fillStyle = 'rgba(255,150,80,.85)';
-    ctx.font = '9px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = 'rgba(255,160,96,.9)';
+    ctx.font = '10.5px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('고도 m', 2, 2);
     ctx.fillStyle = 'rgba(67,220,255,.85)';
     ctx.textAlign = 'right';
     ctx.fillText('속도 m/s', w - 2, 2);
-    ctx.fillStyle = 'rgba(150,170,195,.7)';
+    ctx.fillStyle = 'rgba(176,194,216,.85)';
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (var s = 0; s <= 4; s++) {
       var tt = tMax * s / 4;
@@ -467,8 +483,8 @@
     var ax = X(flight.apogee.t), ay = Yz(flight.apogee.z);
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(ax, ay, 3, 0, 6.284); ctx.fill();
-    ctx.font = '9px ui-monospace, Menlo, monospace';
-    ctx.fillStyle = 'rgba(235,242,251,.85)';
+    ctx.font = '10.5px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = 'rgba(235,242,251,.92)';
     ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
     ctx.fillText(flight.apogee.z.toFixed(1) + ' m', ax + 6, ay - 4);
   }
@@ -528,9 +544,24 @@
   function launch() {
     if (!flight || flight.sf2 || anim.running) return;
     cancelAnimationFrame(anim.raf);
+    var tEnd = Math.max(flight.trace[flight.trace.length - 1].t, 0.1);
+    var cd = $('countdown');
+
+    /* 모션 최소화 설정: 카운트다운·프레임 애니메이션 없이 최종 비행 결과를 바로 그린다 */
+    if (prefersReduced()) {
+      cd.classList.remove('show');
+      cd.textContent = '';
+      anim.running = false; anim.done = true; anim.t = tEnd; anim.last = 0;
+      setStatus('LANDED', '');
+      $('launch-label').textContent = '다시 쏘기';
+      $('launch').disabled = false;
+      drawScene(1);
+      updateHud(tEnd);
+      return;
+    }
+
     $('launch').disabled = true;
     setStatus('ARMED', 'warn');
-    var cd = $('countdown');
     var seq = ['T-3', 'T-2', 'T-1', 'IGNITION'];
     var i = 0;
     cd.classList.add('show');
@@ -540,7 +571,6 @@
         cd.classList.remove('show');
         cd.textContent = '';
         anim.running = true; anim.done = false; anim.t = 0; anim.last = 0;
-        var tEnd = Math.max(flight.trace[flight.trace.length - 1].t, 0.1);
         anim.speed = Math.max(tEnd / 6.5, 1);
         setStatus('FLIGHT', 'fly');
         anim.raf = requestAnimationFrame(step);
@@ -548,7 +578,7 @@
         return;
       }
       cd.textContent = seq[i++];
-    }, reduced ? 200 : 450);
+    }, 450);
   }
 
   /* ------------------------------------------------------------------ */
